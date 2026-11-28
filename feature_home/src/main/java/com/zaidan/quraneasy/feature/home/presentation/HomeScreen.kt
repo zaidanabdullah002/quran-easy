@@ -17,11 +17,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.zaidan.quraneasy.core.ui.TourCoordinator
 import com.zaidan.quraneasy.feature.feeling.presentation.Feeling
 import com.zaidan.quraneasy.feature.feeling.presentation.FeelingVerseUiModel
 import com.zaidan.quraneasy.feature.feeling.presentation.HomeFeelingViewModel
+import com.zaidan.quraneasy.feature.prayer.presentation.CompactPrayerTrackerCard
+import com.zaidan.quraneasy.feature.prayer.presentation.PrayerCardMode
+import com.zaidan.quraneasy.feature.prayer.presentation.PrayerCardUiState
+import com.zaidan.quraneasy.feature.prayer.presentation.PrayerRowUi
 import com.zaidan.quraneasy.feature.prayer.presentation.PrayerTrackerCardFeature
 import com.zaidan.quraneasy.feature.prayer.presentation.viewmodel.PrayerViewModel
 
@@ -33,7 +36,16 @@ fun HomeScreenPreview() {
         onAboutClick = {},
         onFeelingClick = {},
         feelings = emptyList(),
-        prayerViewModel = viewModel()
+        // Refactored to pass a stateless content Composable for the preview
+        prayerContent = {
+            CompactPrayerTrackerCard(
+                uiState = PrayerCardUiState(
+                    cardMode = PrayerCardMode.Ready,
+                    prayers = PrayerRowUi.placeholderList()
+                ),
+                onTogglePrayer = { _, _ -> }
+            )
+        }
     )
 }
 
@@ -57,7 +69,13 @@ fun HomeScreen(
         feelings = feelings,
         spotlights = spotlights,
         onLoadSpotlight = feelingViewModel::loadSpotlight,
-        prayerViewModel = prayerViewModel,
+        // Passing the stateful feature Composable into the content slot
+        prayerContent = {
+            PrayerTrackerCardFeature(
+                prayerViewModel = prayerViewModel,
+                compact = true
+            )
+        },
         tourCoordinator = tourCoordinator
     )
 }
@@ -68,7 +86,7 @@ fun HomeScreen(
     onAboutClick: () -> Unit,
     onFeelingClick: (Feeling) -> Unit,
     feelings: List<Feeling>,
-    prayerViewModel: PrayerViewModel,
+    prayerContent: @Composable () -> Unit,
     spotlights: Map<String, FeelingVerseUiModel> = emptyMap(),
     onLoadSpotlight: (String) -> Unit = {},
     onSettingsClick: () -> Unit = {},
@@ -117,10 +135,8 @@ fun HomeScreen(
                     .fillMaxWidth()
                     .padding(horizontal = 20.dp)
             ) {
-                PrayerTrackerCardFeature(
-                    prayerViewModel = prayerViewModel,
-                    compact = true
-                )
+                // Using the provided Composable slot instead of directly using PrayerTrackerCardFeature with a ViewModel
+                prayerContent()
             }
 
             Spacer(modifier = Modifier.height(20.dp))
