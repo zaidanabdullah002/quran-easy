@@ -20,6 +20,7 @@ rootProject.name = "QuranEasy"
 include(":app")
 include(":core")
 include(":feature_home")
+include(":feature_rijal_al_fajr")
 include(":feature_quran")
 include(":feature_tasbih")
 include(":feature_manzil")

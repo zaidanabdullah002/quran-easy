@@ -62,6 +62,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
 
     implementation(project(":feature_home"))
+    implementation(project(":feature_rijal_al_fajr"))
     implementation(project(":feature_quran"))
     implementation(project(":feature_tasbih"))
     implementation(project(":feature_manzil"))

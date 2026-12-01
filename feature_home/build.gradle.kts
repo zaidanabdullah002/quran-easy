@@ -34,6 +34,7 @@ android {
 
 dependencies {
     implementation(project(":core"))
+    implementation(project(":feature_rijal_al_fajr"))
     implementation(project(":feature_prayer"))
     implementation(project(":feature_feeling"))
     

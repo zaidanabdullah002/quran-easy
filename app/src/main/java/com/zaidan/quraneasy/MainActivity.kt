@@ -55,6 +55,7 @@ import com.zaidan.quraneasy.core.ui.TourOverlay
 import com.zaidan.quraneasy.feature.feeling.data.FeelingRepository
 import com.zaidan.quraneasy.feature.feeling.presentation.feelingGraph
 import com.zaidan.quraneasy.feature.home.presentation.homeGraph
+import com.zaidan.quraneasy.feature.rijalalfajr.rijalAlFajrGraph
 import com.zaidan.quraneasy.feature.manzil.domain.manzilPassages
 import com.zaidan.quraneasy.feature.manzil.presentation.manzilGraph
 import com.zaidan.quraneasy.feature.quran.data.translation.AyahTranslationRepository
@@ -212,6 +213,7 @@ class MainActivity : ComponentActivity() {
                         ) {
                             composable(Screen.Qibla.route) { QiblaScreen() }
                             homeGraph(navController, tourCoordinator)
+                            rijalAlFajrGraph(navController)
                             quranGraph(navController, tourCoordinator)
                             tasbihGraph(navController)
                             manzilGraph(navController)

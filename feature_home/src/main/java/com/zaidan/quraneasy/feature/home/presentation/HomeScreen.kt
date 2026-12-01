@@ -17,6 +17,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaidan.quraneasy.core.settings.TourStatus
+import com.zaidan.quraneasy.feature.rijalalfajr.RijalAlFajrTeaser
 import com.zaidan.quraneasy.core.ui.TourCoordinator
 import com.zaidan.quraneasy.feature.feeling.presentation.Feeling
 import com.zaidan.quraneasy.feature.feeling.presentation.FeelingVerseUiModel
@@ -56,6 +58,7 @@ fun HomeScreen(
     onFeelingClick: (Feeling) -> Unit,
     prayerViewModel: PrayerViewModel,
     feelingViewModel: HomeFeelingViewModel = hiltViewModel(),
+    onRijalAlFajrClick: () -> Unit = {},
     onSettingsClick: () -> Unit = {},
     tourCoordinator: TourCoordinator? = null
 ) {
@@ -65,6 +68,7 @@ fun HomeScreen(
         onReadQuranClick = onReadQuranClick,
         onAboutClick = onAboutClick,
         onSettingsClick = onSettingsClick,
+        onRijalAlFajrClick = onRijalAlFajrClick,
         onFeelingClick = onFeelingClick,
         feelings = feelings,
         spotlights = spotlights,
@@ -89,6 +93,7 @@ fun HomeScreen(
     prayerContent: @Composable () -> Unit,
     spotlights: Map<String, FeelingVerseUiModel> = emptyMap(),
     onLoadSpotlight: (String) -> Unit = {},
+    onRijalAlFajrClick: () -> Unit = {},
     onSettingsClick: () -> Unit = {},
     tourCoordinator: TourCoordinator? = null
 ) = HomeTheme {
@@ -107,6 +112,14 @@ fun HomeScreen(
                 onAboutClick = onAboutClick,
                 onSettingsClick = onSettingsClick
             )
+
+            RijalAlFajrTeaser(
+                onClick = onRijalAlFajrClick,
+                modifier = Modifier.padding(horizontal = 20.dp),
+                tourActive = tourCoordinator?.tourStatus == TourStatus.TOUR_ACTIVE
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
 
             FeatureCardsSection(
                 modifier = Modifier

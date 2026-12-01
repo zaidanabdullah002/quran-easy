@@ -1,0 +1,17 @@
+<resources>
+    <string name="rijal_al_fajr_back">Back</string>
+    <string name="rijal_al_fajr_title">Rijal Al Fajr</string>
+    <string name="rijal_al_fajr_badge">Coming soon</string>
+    <string name="rijal_al_fajr_soon">Soon</string>
+    <string name="rijal_al_fajr_headline">Coming soon to your area</string>
+    <string name="rijal_al_fajr_body">We are currently mapping Fajr congregation circles in your city. Be the first to awaken when your local circle opens.</string>
+    <string name="rijal_al_fajr_dismiss">Got it</string>
+    <string name="rijal_al_fajr_locator">CIRCLE LOCATOR</string>
+    <string name="rijal_al_fajr_sanctuary">FAJR CONGREGATION SANCTUARY</string>
+    <string name="rijal_al_fajr_notify">Notify me when live in my city</string>
+    <string name="rijal_al_fajr_preview">Coming soon. Notifications and registration are not available yet.</string>
+    <string name="rijal_al_fajr_replay">Replay celebration</string>
+    <string name="rijal_al_fajr_info">About this preview</string>
+    <string name="rijal_al_fajr_feedback_on">Enable sound and haptics</string>
+    <string name="rijal_al_fajr_feedback_off">Mute sound and haptics</string>
+</resources>
